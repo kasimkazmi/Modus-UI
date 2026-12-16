@@ -38,6 +38,8 @@ NC='\033[0m'
 step() { echo -e "\n${YELLOW}$1${NC}"; }
 ok() { echo -e "${GREEN}✓ $1${NC}"; }
 fail() { echo -e "${RED}✗ $1${NC}"; exit 1; }
+# read returns non-zero at end of input, which set -e would turn into a silent exit.
+ask() { read -r -p "$1" "$2" || fail "No answer to \"$1\": run deploy.sh in a terminal, or pipe in every answer"; }
 
 SKIP_CHECKS=false
 CHECK_ONLY=false
@@ -81,7 +83,7 @@ echo "  1) preview     (a private URL to check the build)"
 echo "  2) production  (the live domain)"
 TARGET=""
 while [ -z "$TARGET" ]; do
-    read -r -p "Choice [1/2]: " CHOICE
+    ask "Choice [1/2]: " CHOICE
     case "$CHOICE" in
         1 | preview) TARGET=preview ;;
         2 | production) TARGET=production ;;
@@ -109,7 +111,7 @@ if [ "$TARGET" = "production" ]; then
     echo "    3) major  →  v$((MAJOR + 1)).0.0   (breaking changes)"
     echo "    4) keep   →  v$CURRENT   (deploy again without a new release)"
     echo "    or type a version, e.g. 1.2.3"
-    read -r -p "  Choice [Enter = v$MAJOR.$MINOR.$((PATCH + 1))]: " CHOICE
+    ask "  Choice [Enter = v$MAJOR.$MINOR.$((PATCH + 1))]: " CHOICE
     case "$CHOICE" in
         1 | patch | "") VERSION="$MAJOR.$MINOR.$((PATCH + 1))" ;;
         2 | minor) VERSION="$MAJOR.$((MINOR + 1)).0" ;;
@@ -128,11 +130,11 @@ if [ "$TARGET" = "production" ]; then
     echo -e "\n${BLUE}Deploying ${GREEN}$PROJECT v$VERSION${BLUE} from $BRANCH${NC}"
     echo -e "${YELLOW}Pending database migrations are applied to production first, then it deploys.${NC}"
     echo -e "${RED}This deploys to PRODUCTION.${NC}"
-    read -r -p "Type 'yes' to continue: " CONFIRM
+    ask "Type 'yes' to continue: " CONFIRM
     [ "$CONFIRM" = "yes" ] || { echo "Cancelled."; exit 0; }
 else
     echo -e "\n${BLUE}Deploying ${GREEN}$PROJECT${BLUE} as a preview from $BRANCH${NC}"
-    read -r -p "Continue? [y/N]: " CONFIRM
+    ask "Continue? [y/N]: " CONFIRM
     [ "$CONFIRM" = "y" ] || [ "$CONFIRM" = "Y" ] || { echo "Cancelled."; exit 0; }
 fi
 
