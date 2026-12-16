@@ -48,6 +48,7 @@ export default function ComponentsPage() {
             ) : (
               <Link
                 href={component.href}
+                prefetch={false}
                 className="group flex items-center justify-between border-b border-border/40 py-2 transition-all duration-300 hover:border-foreground"
               >
                 <span className="flex items-center gap-2 text-base font-medium text-muted-foreground transition-colors group-hover:text-foreground">

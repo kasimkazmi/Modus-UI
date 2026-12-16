@@ -115,6 +115,7 @@ export function SidebarNav({ categories }: { categories: SidebarCategory[] }) {
                         key={item.href}
                         ref={active ? activeRef : undefined}
                         href={item.href}
+                        prefetch={false}
                         aria-current={active ? "page" : undefined}
                         className={cn(
                           "flex items-center gap-2 rounded-md px-3 py-1.5 text-[13px] transition-colors",
