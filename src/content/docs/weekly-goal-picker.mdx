@@ -1,0 +1,43 @@
+---
+title: Weekly Goal Picker
+description: Set a weekly schedule with a rolling day count and editable weekday chips.
+---
+
+Use the plus and minus buttons to adjust the weekly frequency, or toggle the days directly. Plus adds the first available day from Monday to Sunday. Minus removes the last selected day in that order. The count is always the number of selected days, from zero to seven. With reduced motion, it updates in place.
+
+<ComponentPreview name="weekly-goal-picker" />
+
+## Installation
+
+```bash
+npx @modus-ui/cli add weekly-goal-picker
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { WeeklyGoalPicker, type WeeklyGoalDay } from "@/components/ui/weekly-goal-picker";
+
+export default function Example() {
+  const [days, setDays] = useState<WeeklyGoalDay[]>(["mon", "wed", "fri"]);
+
+  return <WeeklyGoalPicker label="Weekly practice goal" value={days} onChange={setDays} />;
+}
+```
+
+`WeeklyGoalDay` accepts `"mon"`, `"tue"`, `"wed"`, `"thu"`, `"fri"`, `"sat"` and `"sun"`.
+
+## Props
+
+| Prop        | Type                              | Default         | Description                                      |
+| ----------- | --------------------------------- | --------------- | ------------------------------------------------ |
+| `value`     | `readonly WeeklyGoalDay[]`        | Required        | Selected weekdays. Repeated IDs count once.      |
+| `onChange`  | `(days: WeeklyGoalDay[]) => void` | Required        | Emits a new selection in Monday-to-Sunday order. |
+| `label`     | `string`                          | `"Weekly goal"` | Visible and accessible picker label.             |
+| `disabled`  | `boolean`                         | `false`         | Prevents changes.                                |
+| `className` | `string`                          | —               | Additional root classes.                         |
+
+Motion reference [Runmo Days Counter Interaction on 60fps](https://60fps.design/shots/runmo-days-counter-interaction).

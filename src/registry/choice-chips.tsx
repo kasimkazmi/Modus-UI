@@ -187,6 +187,7 @@ function Chip({ label, selected, multiple, disabled, reduceMotion, palette, onPr
     <Animated.View style={{ transform: [{ scale: press }], opacity: disabled ? 0.45 : 1 }}>
       <Pressable
         role={multiple ? "checkbox" : "radio"}
+        accessibilityLabel={label}
         accessibilityState={{ checked: selected, disabled }}
         aria-checked={selected}
         aria-disabled={disabled}

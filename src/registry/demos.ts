@@ -319,6 +319,11 @@ export const demos: Record<ComponentName, ComponentType> = {
   "theme-colors": dynamic(() => import("./theme-colors-demo"), { ssr: false }),
   "theme-globals": dynamic(() => import("./theme-globals-demo"), { ssr: false }),
   "dot-veil": dynamic(() => import("./dot-veil-demo")),
+  "milestone-card": dynamic(() => import("./milestone-card-demo")),
+  "feedback-button": dynamic(() => import("./feedback-button-demo")),
+  "weekly-goal-picker": dynamic(() => import("./weekly-goal-picker-demo")),
+  "native-process-stepper": dynamic(() => import("./native-process-stepper-demo"), { ssr: false }),
+  "onboarding-sheet": dynamic(() => import("./onboarding-sheet-demo"), { ssr: false }),
 };
 
 /** Looks up a demo by a slug from the URL, which may not be a known component. */

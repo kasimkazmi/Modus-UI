@@ -164,7 +164,7 @@ function Pill({ reaction, count, selected, hideZero, palette, onPress }: PillPro
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${reaction.label}, ${count}${selected ? ", selected" : ""}`}
+      accessibilityLabel={`${reaction.label}${showCount ? `, ${count}` : ""}${selected ? ", selected" : ""}`}
       accessibilityState={{ selected }}
       aria-pressed={selected}
       aria-selected={selected}

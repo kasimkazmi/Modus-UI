@@ -1,0 +1,18 @@
+{
+  "name": "feedback-button",
+  "title": "Feedback Button",
+  "category": "Actions",
+  "type": "components:ui",
+  "dependencies": [
+    "framer-motion",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "registry/feedback-button.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { cn } from \"@/lib/utils\";\n\nexport type FeedbackButtonState = \"idle\" | \"pending\" | \"success\" | \"error\";\n\nexport interface FeedbackButtonProps {\n  label: string;\n  state?: FeedbackButtonState;\n  labels?: Partial<Record<Exclude<FeedbackButtonState, \"idle\">, string>>;\n  onClick: () => void;\n  disabled?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_LABELS = { pending: \"Working…\", success: \"Done\", error: \"Try again\" };\n\nexport function FeedbackButton({\n  label,\n  state = \"idle\",\n  labels,\n  onClick,\n  disabled = false,\n  className,\n}: FeedbackButtonProps) {\n  const reduce = useReducedMotion();\n  const pending = state === \"pending\";\n  const unavailable = disabled || pending;\n  const text = state === \"idle\" ? label : (labels?.[state] ?? DEFAULT_LABELS[state]);\n\n  return (\n    <>\n      <motion.button\n        type=\"button\"\n        aria-disabled={unavailable || undefined}\n        onClick={() => {\n          if (!unavailable) onClick();\n        }}\n        whileTap={unavailable || reduce ? undefined : { scale: 0.97 }}\n        className={cn(\n          \"grid min-h-11 min-w-36 place-items-center rounded-xl border border-transparent bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n          state === \"error\" && \"border-destructive/30 bg-destructive text-destructive-foreground\",\n          unavailable && \"cursor-default opacity-70\",\n          className,\n        )}\n      >\n        <motion.span\n          key={state}\n          className=\"inline-flex items-center gap-2\"\n          initial={reduce ? false : { opacity: 0.5, y: 4 }}\n          animate={{ opacity: 1, y: 0, x: state === \"error\" && !reduce ? [0, -3, 3, 0] : 0 }}\n          transition={{ duration: reduce ? 0 : 0.2 }}\n        >\n          {pending && (\n            <motion.span\n              aria-hidden=\"true\"\n              className=\"size-3.5 rounded-full border-2 border-current border-r-transparent\"\n              animate={reduce ? { rotate: 0 } : { rotate: 360 }}\n              transition={\n                reduce ? { duration: 0 } : { repeat: Infinity, duration: 0.75, ease: \"linear\" }\n              }\n            />\n          )}\n          {state === \"success\" && <span aria-hidden=\"true\">✓</span>}\n          {state === \"error\" && <span aria-hidden=\"true\">!</span>}\n          {text}\n        </motion.span>\n      </motion.button>\n      <span className=\"sr-only\" role=\"status\">\n        {state === \"idle\" ? \"\" : text}\n      </span>\n    </>\n  );\n}\n"
+    }
+  ],
+  "added": "2026-12-22"
+}

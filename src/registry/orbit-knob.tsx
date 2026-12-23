@@ -1,9 +1,18 @@
 "use client";
 // Rotary knob: drag vertically or flick it; a tracer tail chases the head while it moves.
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
 import {
   animate,
+  AnimatePresence,
+  motion,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
@@ -12,6 +21,11 @@ import {
 import { cn } from "@/lib/utils";
 
 const SEGMENTS = 14;
+const READOUT = {
+  enter: (direction: number) => ({ y: `${direction * 85}%`, opacity: 0 }),
+  visible: { y: "0%", opacity: 1 },
+  exit: (direction: number) => ({ y: `${direction * -85}%`, opacity: 0 }),
+};
 
 interface OrbitKnobProps {
   value?: number;
@@ -72,21 +86,40 @@ export function OrbitKnob({
   const pos = useMotionValue(value ?? defaultValue);
   const velocity = useVelocity(pos);
   const [shown, setShown] = useState(pos.get());
+  const readoutDirection = useRef(1);
+  const lastReported = useRef<number>();
+  const applyingValue = useRef(false);
   const [tail, setTail] = useState(0);
   const drag = useRef<{ y: number; from: number; moved: boolean } | null>(null);
 
-  const clamp = (v: number) => Math.min(max, Math.max(min, v));
-  const snap = (v: number) => clamp(Math.round((v - min) / step) * step + min);
+  const clamp = useCallback((v: number) => Math.min(max, Math.max(min, v)), [min, max]);
+  const snap = useCallback(
+    (v: number) => clamp(Math.round((v - min) / step) * step + min),
+    [clamp, min, step],
+  );
   const degPerUnit = sweep / (max - min);
 
   useEffect(() => {
-    if (value !== undefined && !drag.current && !pos.isAnimating()) pos.set(value);
-  }, [value, pos]);
+    if (value === undefined) return;
+    // A parent that mirrors an emitted step should let the current gesture or spring finish.
+    if (value === lastReported.current && value === snap(pos.get())) return;
+    lastReported.current = undefined;
+    drag.current = null;
+    applyingValue.current = true;
+    pos.jump(value);
+    applyingValue.current = false;
+    setTail(0);
+  }, [value, pos, snap]);
 
   useMotionValueEvent(pos, "change", (v) => {
-    setShown(v);
     const next = snap(v);
-    if (next !== snap(shown)) onChange?.(next);
+    const previous = snap(pos.getPrevious() ?? v);
+    setShown(v);
+    if (next === previous) return;
+    readoutDirection.current = Math.sign(next - previous);
+    if (applyingValue.current || !onChange) return;
+    lastReported.current = next;
+    onChange(next);
   });
   useMotionValueEvent(velocity, "change", (v) =>
     setTail(reduce ? 0 : Math.min(cometReach, Math.abs(v) * degPerUnit * 0.12)),
@@ -115,7 +148,7 @@ export function OrbitKnob({
     const [x2, y2] = point(to);
     return `M${x1} ${y1}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x2} ${y2}`;
   };
-  const head = start + (shown - min) * degPerUnit;
+  const head = start + (clamp(shown) - min) * degPerUnit;
   const dir = Math.sign(velocity.get()) || 1;
   const [hx, hy] = point(head);
 
@@ -142,6 +175,11 @@ export function OrbitKnob({
     const deg = (Math.atan2(e.clientY - box.top - c, e.clientX - box.left - c) * 180) / Math.PI;
     const along = (((deg - start) % 360) + 360) % 360;
     if (along <= sweep) settle(min + along / degPerUnit, tapBounce);
+  };
+  const onCancel = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (d?.moved) settle(pos.get(), 0);
   };
   const onKey = (e: KeyboardEvent) => {
     const big = (max - min) / 10;
@@ -190,7 +228,8 @@ export function OrbitKnob({
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
+        onLostPointerCapture={onCancel}
         fill="none"
         strokeLinecap="round"
       >
@@ -222,9 +261,32 @@ export function OrbitKnob({
           })}
         <circle cx={hx} cy={hy} r={thickness + 3} fill={tail > 1 ? accent : ink} />
       </svg>
-      <div className="pointer-events-none flex flex-col items-center" style={{ color: ink }}>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none flex flex-col items-center"
+        style={{ color: ink }}
+      >
         <span className="font-serif tabular-nums leading-none" style={{ fontSize: size * 0.16 }}>
-          {current}
+          <span className="inline-grid overflow-hidden align-top">
+            {reduce ? (
+              current
+            ) : (
+              <AnimatePresence initial={false} custom={readoutDirection.current}>
+                <motion.span
+                  key={current}
+                  custom={readoutDirection.current}
+                  variants={READOUT}
+                  initial="enter"
+                  animate="visible"
+                  exit="exit"
+                  transition={{ duration: 0.13, ease: "easeOut" }}
+                  className="col-start-1 row-start-1 text-right"
+                >
+                  {current}
+                </motion.span>
+              </AnimatePresence>
+            )}
+          </span>
           <span className="ml-0.5 align-top text-[0.4em] opacity-50">{unit}</span>
         </span>
         <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] opacity-60">

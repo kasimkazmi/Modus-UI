@@ -5,6 +5,10 @@ description: A flickable rotary knob with a tracer tail in theme ink and a serif
 
 Drag up or down to turn it, flick to let it coast, or tap a point on the track to jump there. While it moves, a primary-coloured tail chases the head; arrow keys, Page Up/Down, Home and End work when focused.
 
+The readout rolls upward when the value increases and downward when it decreases. With reduced motion, the number updates in place. [Baristro dial reference](https://60fps.design/shots/baristro-grind-setting-dial-interaction).
+
+When you pass a controlled `value`, an external update interrupts the current motion and takes effect immediately. Mirroring `onChange` back into `value` lets the interaction finish. External updates do not emit `onChange` or `onChangeEnd`.
+
 <ComponentPreview name="orbit-knob" />
 
 ## Installation

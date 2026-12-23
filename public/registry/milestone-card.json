@@ -1,0 +1,18 @@
+{
+  "name": "milestone-card",
+  "title": "Milestone Card",
+  "category": "Data Display",
+  "type": "components:ui",
+  "dependencies": [
+    "framer-motion",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "registry/milestone-card.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface MilestoneCardProps {\n  title: string;\n  value: string;\n  description?: string;\n  className?: string;\n}\n\nconst RAYS = [0, 60, 120, 180, 240, 300];\n\nexport function MilestoneCard({ title, value, description, className }: MilestoneCardProps) {\n  const reduce = useReducedMotion();\n\n  return (\n    <div\n      className={cn(\n        \"relative isolate w-full max-w-sm overflow-hidden rounded-3xl border border-border bg-card px-6 pb-7 pt-8 text-center text-card-foreground shadow-sm\",\n        className,\n      )}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-x-0 top-0 -z-10 h-44 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.16),transparent_74%)]\"\n      />\n      <div aria-hidden=\"true\" className=\"relative mx-auto grid size-28 place-items-center\">\n        <motion.div\n          key={value}\n          className=\"absolute inset-0\"\n          initial={reduce ? false : { opacity: 0, scale: 0.55, rotate: -18 }}\n          animate={{ opacity: 1, scale: 1, rotate: 0 }}\n          transition={{ duration: reduce ? 0 : 0.5, ease: \"easeOut\" }}\n        >\n          {RAYS.map((angle) => (\n            <span\n              key={angle}\n              className=\"absolute inset-0 grid justify-items-center\"\n              style={{ transform: `rotate(${angle}deg)` }}\n            >\n              <span className=\"mt-1 h-2 w-0.5 rounded-full bg-primary/55\" />\n            </span>\n          ))}\n        </motion.div>\n        <motion.div\n          key={`mark-${value}`}\n          className=\"grid size-16 place-items-center rounded-[22px] border border-primary/25 bg-primary/10 text-3xl text-primary shadow-sm\"\n          initial={reduce ? false : { scale: 0.72, y: 8 }}\n          animate={{ scale: 1, y: 0 }}\n          transition={reduce ? { duration: 0 } : { type: \"spring\", stiffness: 340, damping: 19 }}\n        >\n          <span>✦</span>\n        </motion.div>\n      </div>\n      <p className=\"mt-2 text-sm font-medium text-muted-foreground\">{title}</p>\n      <p className=\"mt-1 text-4xl font-semibold tabular-nums tracking-tight\">{value}</p>\n      {description && (\n        <p className=\"mx-auto mt-3 max-w-xs text-sm text-muted-foreground\">{description}</p>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "added": "2026-12-22"
+}

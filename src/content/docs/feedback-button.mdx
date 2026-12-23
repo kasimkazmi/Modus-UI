@@ -1,0 +1,57 @@
+---
+title: Feedback Button
+description: Show pending, success and retry feedback where an action starts.
+---
+
+Drive the button with the state of your action. It keeps keyboard focus while pending, ignores activation until the action settles and announces the visible feedback to screen readers. Supply a specific error label that tells the user what failed and invites a retry.
+
+<ComponentPreview name="feedback-button" />
+
+## Installation
+
+```bash
+npx @modus-ui/cli add feedback-button
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { FeedbackButton, type FeedbackButtonState } from "@/components/ui/feedback-button";
+
+export default function SaveDraft({ save }: { save: () => Promise<void> }) {
+  const [state, setState] = useState<FeedbackButtonState>("idle");
+
+  return (
+    <FeedbackButton
+      label="Save draft"
+      state={state}
+      labels={{ pending: "Saving…", success: "Draft saved", error: "Save failed · Retry" }}
+      onClick={async () => {
+        setState("pending");
+        try {
+          await save();
+          setState("success");
+        } catch {
+          setState("error");
+        }
+      }}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop        | Type                                                         | Default  | Description                                              |
+| ----------- | ------------------------------------------------------------ | -------- | -------------------------------------------------------- |
+| `label`     | `string`                                                     | Required | Action label before activation.                          |
+| `state`     | `"idle" \| "pending" \| "success" \| "error"`                | `"idle"` | Current action state, managed by the caller.             |
+| `labels`    | `Partial<Record<"pending" \| "success" \| "error", string>>` | —        | Feedback text. Defaults to Working…, Done and Try again. |
+| `onClick`   | `() => void`                                                 | Required | Starts or retries the action.                            |
+| `disabled`  | `boolean`                                                    | `false`  | Blocks activation while preserving focus.                |
+| `className` | `string`                                                     | —        | Additional button classes.                               |
+
+Motion reference [Plasma Button Color Error Animation on 60fps](https://60fps.design/shots/plasma-button-color-error-animation).

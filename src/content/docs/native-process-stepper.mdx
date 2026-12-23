@@ -1,0 +1,51 @@
+---
+title: Native Process Stepper
+description: Guide people through interactive steps with progress, Back, and Finish controls in React Native.
+---
+
+Place any React Native control in a step. Keep its state in the parent if it should survive going back or forward. The stepper uses Expo-compatible React Native APIs, moves accessibility focus to the current step, and suppresses the slide when reduced motion is enabled.
+
+<ComponentPreview name="native-process-stepper" />
+
+## Installation
+
+```bash
+npx @modus-ui/cli add native-process-stepper
+```
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import { Switch } from "react-native";
+import { NativeProcessStepper } from "@/components/ui/native-process-stepper";
+
+export default function Example({ onFinish }: { onFinish: () => void }) {
+  const [reminders, setReminders] = useState(false);
+
+  return (
+    <NativeProcessStepper
+      onComplete={onFinish}
+      steps={[
+        {
+          title: "Practice reminders",
+          content: (
+            <Switch accessibilityLabel="Reminders" value={reminders} onValueChange={setReminders} />
+          ),
+        },
+      ]}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop           | Type                           | Default  | Description                                                                                         |
+| -------------- | ------------------------------ | -------- | --------------------------------------------------------------------------------------------------- |
+| `steps`        | `readonly NativeProcessStep[]` | Required | Steps with a title, optional description, and React Native content. An empty array renders nothing. |
+| `onComplete`   | `() => void`                   | Required | Called when the final step is finished.                                                             |
+| `onStepChange` | `(index: number) => void`      | —        | Called with the new zero-based step index after Next or Back.                                       |
+
+| `autoFocus` | `boolean` | `false` | Moves accessibility focus into the first step when mounted. |
+| `colors` | `Partial<NativeProcessStepperColors>` | — | Overrides text, muted text, track, primary, and primary text colors. |

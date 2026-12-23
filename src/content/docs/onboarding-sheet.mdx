@@ -1,0 +1,66 @@
+---
+title: Onboarding Sheet
+description: Run an interactive React Native tour inside a dismissible bottom sheet.
+---
+
+Use Onboarding Sheet to introduce a workflow through real controls. The practice journal demo lets you choose weekdays, change the activity chart's time range, and log a session. You can move backward without losing edits. Finishing closes the sheet and reveals the updated dashboard.
+
+The tour uses Snap Sheet for the overlay and Native Process Stepper for navigation. It runs in Expo, and the docs preview uses React Native Web. The parent must be positioned and fill the area the sheet should cover. Each opening starts on the first step. Keep editable values in the parent so they survive navigation and dismissal.
+
+<ComponentPreview name="onboarding-sheet" />
+
+## Installation
+
+```bash
+npx @modus-ui/cli add onboarding-sheet snap-sheet native-process-stepper
+```
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import { Button, Switch, View } from "react-native";
+import { OnboardingSheet } from "@/components/ui/onboarding-sheet";
+
+export default function Example({ onFinish }: { onFinish: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [reminders, setReminders] = useState(false);
+
+  return (
+    <View style={{ flex: 1 }}>
+      <Button title="Start tour" onPress={() => setOpen(true)} />
+      <OnboardingSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        onComplete={onFinish}
+        steps={[
+          {
+            title: "Practice reminders",
+            description: "Try turning reminders on or off.",
+            content: (
+              <Switch
+                accessibilityLabel="Reminders"
+                value={reminders}
+                onValueChange={setReminders}
+              />
+            ),
+          },
+        ]}
+      />
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop         | Type                             | Default        | Description                                                                     |
+| ------------ | -------------------------------- | -------------- | ------------------------------------------------------------------------------- |
+| `open`       | `boolean`                        | Required       | Shows the tour when there is at least one step.                                 |
+| `onClose`    | `() => void`                     | Required       | Called when dismissed and after completion. Update `open` to close the sheet.   |
+| `onComplete` | `() => void`                     | Required       | Called before `onClose` when the final step is finished.                        |
+| `steps`      | `readonly NativeProcessStep[]`   | Required       | Steps with a title, optional description, and interactive React Native content. |
+| `title`      | `string`                         | `"Quick tour"` | Sheet heading.                                                                  |
+| `colors`     | `Partial<OnboardingSheetColors>` | —              | Overrides Snap Sheet and Native Process Stepper colors.                         |
+
+Motion reference [Dayrise Onboarding Animation on 60fps](https://60fps.design/shots/dayrise-onboarding-animation).

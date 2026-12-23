@@ -1,0 +1,41 @@
+---
+title: Milestone Card
+description: Highlight a streak, goal or achievement with a brief animated reveal.
+---
+
+Use Milestone Card when someone reaches a meaningful goal. Pass a formatted value such as `7 days` or `100 projects`. The decorative mark animates on mount and when the value changes. The milestone text is visible immediately, including with reduced motion.
+
+<ComponentPreview name="milestone-card" />
+
+## Installation
+
+```bash
+npx @modus-ui/cli add milestone-card
+```
+
+## Usage
+
+```tsx
+import { MilestoneCard } from "@/components/ui/milestone-card";
+
+export default function Example() {
+  return (
+    <MilestoneCard
+      title="Practice streak"
+      value="7 days"
+      description="You completed a practice session every day this week."
+    />
+  );
+}
+```
+
+## Props
+
+| Prop          | Type     | Default  | Description                  |
+| ------------- | -------- | -------- | ---------------------------- |
+| `title`       | `string` | Required | Milestone label.             |
+| `value`       | `string` | Required | Formatted achievement value. |
+| `description` | `string` | —        | Optional supporting text.    |
+| `className`   | `string` | —        | Additional card classes.     |
+
+Motion reference [Opal Streak Animation on 60fps](https://60fps.design/shots/opal-streak-animation).

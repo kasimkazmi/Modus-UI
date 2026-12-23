@@ -5,6 +5,8 @@ description: A React Native row of emoji reactions whose emoji pops and wobbles 
 
 A row of emoji reactions. Choosing one pops and wobbles its emoji, tints the pill and rolls the count to its new number, and pressing your choice again takes it back. You can hold one reaction at a time. Each pill reads out as "Love, 9, selected" and mirrors its state for screen readers. Built for React Native and Expo with `react-native` only; this page previews it in the browser through react-native-web.
 
+The demo uses the controlled `value` and `onChange` props to preview a choice before applying it. Confirm to update the post and animate the count, or cancel to keep the current reaction. Choose a confirmed reaction again to preview removing it. [Threads reaction reference](https://60fps.design/shots/threads-custom-reactions-preview-animation).
+
 <ComponentPreview name="reaction-bar" />
 
 ## Installation

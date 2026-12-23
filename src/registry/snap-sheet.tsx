@@ -77,6 +77,7 @@ export function SnapSheet({
   const [snap, setSnap] = useState(initialSnap);
   const y = useRef(new Animated.Value(0)).current;
   const base = useRef(0);
+  const dragOrigin = useRef<number | null>(null);
 
   const stops = [...snapPoints].sort((a, b) => a - b);
   const sheetHeight = height * stops[stops.length - 1];
@@ -121,16 +122,26 @@ export function SnapSheet({
   const pan = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onPanResponderGrant: () => y.stopAnimation(),
+      onPanResponderGrant: () => {
+        dragOrigin.current = null;
+        y.stopAnimation((position) => {
+          dragOrigin.current = position;
+        });
+      },
       onPanResponderMove: (_, g) => {
+        const origin = dragOrigin.current;
+        if (origin === null) return;
         const { offsets: o, hidden: h } = live.current;
-        const raw = base.current + g.dy;
+        const raw = origin + g.dy;
         // Stretch a quarter as far above the top stop; follow the finger everywhere else.
         y.setValue(raw < o[0] ? o[0] + (raw - o[0]) / 4 : Math.min(raw, h));
       },
+      onPanResponderTerminate: () => moveTo(base.current),
       onPanResponderRelease: (_, g) => {
         const { offsets: o, hidden: h, onClose: close } = live.current;
-        const end = base.current + g.dy;
+        const origin = dragOrigin.current;
+        if (origin === null) return moveTo(base.current);
+        const end = origin + g.dy;
         // Project where a flick would land, then take the closest stop (or the hidden position).
         const projected = end + g.vy * 120;
         const candidates = [...o, h];
@@ -166,6 +177,9 @@ export function SnapSheet({
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none" onLayout={onLayout}>
       <Animated.View
+        aria-hidden={!open}
+        accessibilityElementsHidden={!open}
+        importantForAccessibility={open ? "auto" : "no-hide-descendants"}
         pointerEvents={open ? "auto" : "none"}
         style={[
           StyleSheet.absoluteFill,
@@ -180,6 +194,9 @@ export function SnapSheet({
         />
       </Animated.View>
       <Animated.View
+        aria-hidden={!open}
+        accessibilityElementsHidden={!open}
+        importantForAccessibility={open ? "auto" : "no-hide-descendants"}
         accessibilityViewIsModal={open}
         pointerEvents={open ? "auto" : "none"}
         style={[
@@ -228,6 +245,7 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
     paddingHorizontal: 20,
     userSelect: "none",
+    ...(Platform.OS === "web" ? { touchAction: "none" } : {}),
   },
   handle: { width: 40, height: 5, borderRadius: 3 },
   title: { marginTop: 14, alignSelf: "flex-start", fontSize: 18, fontWeight: "700" },

@@ -1,7 +1,7 @@
 {
   "name": "Modus UI",
   "homepage": "https://modusui.kasimkazmi.com",
-  "count": 307,
+  "count": 312,
   "categories": [
     "Navigation",
     "Actions",
@@ -2269,6 +2269,18 @@
       ]
     },
     {
+      "name": "milestone-card",
+      "title": "Milestone Card",
+      "category": "Data Display",
+      "platform": "web",
+      "description": "Highlight a streak, goal or achievement with a brief animated reveal.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    {
       "name": "signal-relay",
       "title": "Signal Relay",
       "category": "Components",
@@ -2286,6 +2298,18 @@
       "category": "Components",
       "platform": "web",
       "description": "A guilloche intaglio deed in theme ink whose rosette cycles through four lathe cams.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    {
+      "name": "weekly-goal-picker",
+      "title": "Weekly Goal Picker",
+      "category": "Components",
+      "platform": "web",
+      "description": "Set a weekly schedule with a rolling day count and editable weekday chips.",
       "dependencies": [
         "framer-motion",
         "clsx",
@@ -2412,6 +2436,18 @@
       "category": "Actions",
       "platform": "web",
       "description": "Twenty-two rectangle buttons and animated CTAs, each drawn from your theme tokens and set in the Modus type.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    {
+      "name": "feedback-button",
+      "title": "Feedback Button",
+      "category": "Actions",
+      "platform": "web",
+      "description": "Show pending, success and retry feedback where an action starts.",
       "dependencies": [
         "framer-motion",
         "clsx",
@@ -3075,6 +3111,14 @@
       "dependencies": []
     },
     {
+      "name": "onboarding-sheet",
+      "title": "Onboarding Sheet",
+      "category": "React Native · Overlays",
+      "platform": "native",
+      "description": "Run an interactive React Native tour inside a dismissible bottom sheet.",
+      "dependencies": []
+    },
+    {
       "name": "data-table",
       "title": "Data Table",
       "category": "React Native · Data",
@@ -3096,6 +3140,14 @@
       "category": "React Native · Navigation",
       "platform": "native",
       "description": "React Native pager dots where the current page stretches into a pill and every dot can be tapped to jump.",
+      "dependencies": []
+    },
+    {
+      "name": "native-process-stepper",
+      "title": "Native Process Stepper",
+      "category": "React Native · Navigation",
+      "platform": "native",
+      "description": "Guide people through interactive steps with progress, Back, and Finish controls in React Native.",
       "dependencies": []
     },
     {
