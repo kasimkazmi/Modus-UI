@@ -22,8 +22,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
-# Team kasim-kazmi-work-space. Ids are not secrets; change them here if the project moves.
-ORG_ID="team_1Ej06ORjitrFR0Rn6AslcRW9"
+# Team kasim-devs-projects. Ids are not secrets; change them here if the project moves.
+ORG_ID="team_DuW4HdHEwWpeimxRuq4vPcSE"
 PROJECT="modus-ui"
 PROJECT_ID="prj_UceHr2goil4rfTMJkyPebxh62bCF"
 PM="pnpm"
