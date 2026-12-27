@@ -324,6 +324,7 @@ export const demos: Record<ComponentName, ComponentType> = {
   "weekly-goal-picker": dynamic(() => import("./weekly-goal-picker-demo")),
   "native-process-stepper": dynamic(() => import("./native-process-stepper-demo"), { ssr: false }),
   "onboarding-sheet": dynamic(() => import("./onboarding-sheet-demo"), { ssr: false }),
+  "page-flip": dynamic(() => import("./page-flip-demo")),
 };
 
 /** Looks up a demo by a slug from the URL, which may not be a known component. */

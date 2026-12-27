@@ -3963,6 +3963,15 @@ export const registry = [
     added: "2026-12-22",
   },
   {
+    name: "page-flip",
+    title: "Page Flip",
+    category: "Components",
+    type: "components:ui",
+    dependencies: ["framer-motion", "clsx", "tailwind-merge"],
+    files: ["registry/page-flip.tsx"],
+    added: "2026-12-26",
+  },
+  {
     name: "pond-glide",
     title: "Pond Glide",
     category: "Backgrounds",
