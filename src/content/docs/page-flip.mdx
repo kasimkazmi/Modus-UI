@@ -1,0 +1,59 @@
+---
+title: Page Flip
+description: An open book whose pages turn in 3D when you drag, click or use the arrow keys.
+---
+
+Page Flip lays any content out as a two-page spread and turns pages with a real 3D fold, shading the paper as it lifts. Drag a page partway to peek and let go to settle, or click a side to turn it. It suits lookbooks, menus, portfolios and story previews.
+
+<ComponentPreview name="page-flip" />
+
+## Installation
+
+### CLI
+
+```bash
+npx @modus-ui/cli add page-flip
+```
+
+### Manual
+
+1. Copy the code from the component tab.
+2. Create a file at `components/ui/page-flip.tsx`.
+3. Paste the code.
+
+## Usage
+
+```tsx
+import { PageFlip } from "@/components/ui/page-flip";
+
+export default function Example() {
+  return (
+    <PageFlip
+      pages={[
+        <div key="1" className="p-6">
+          Cover
+        </div>,
+        <div key="2" className="p-6">
+          Page one
+        </div>,
+        <div key="3" className="p-6">
+          Page two
+        </div>,
+      ]}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop             | Type                       | Default | Description                                                            |
+| :--------------- | :------------------------- | :------ | :--------------------------------------------------------------------- |
+| `pages`          | `ReactNode[]`              | -       | Pages in reading order. The first sits alone on the right, as a cover. |
+| `pageWidth`      | `number`                   | `240`   | Width of one page in pixels.                                           |
+| `pageHeight`     | `number`                   | `340`   | Height of one page in pixels.                                          |
+| `shadow`         | `boolean`                  | `true`  | Shade the turning page and the pages under it.                         |
+| `onSpreadChange` | `(spread: number) => void` | -       | Called with the new spread index after a turn.                         |
+| `className`      | `string`                   | -       | Additional CSS classes.                                                |
+
+With reduced motion turned on, pages change at once without the fold.
